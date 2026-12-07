@@ -140,12 +140,24 @@
   .special p{margin:6px auto 0;max-width:520px;font-style:italic;color:var(--ink-soft)}
 
   /* Order bar */
-  .orderbar{position:sticky;bottom:12px;z-index:30;margin:28px auto 0;max-width:720px;background:var(--forest);color:#fdf9f0;border-radius:999px;padding:10px 10px 10px 22px;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .orderbar{position:sticky;bottom:12px;z-index:30;margin:28px auto 0;max-width:720px;background:var(--forest);color:#fdf9f0;border-radius:999px;padding:10px 10px 10px 22px;display:none;align-items:center;justify-content:space-between;gap:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   @media (prefers-color-scheme: dark){ .orderbar{background:#e9e2cc;color:#1c241b} }
   .orderbar.show{display:flex}
   .orderbar strong{font-family:Georgia,serif;font-size:14px;letter-spacing:.06em}
   .orderbar .btn{border-color:currentColor;color:inherit;background:transparent;white-space:nowrap}
   .orderbar .clear{background:transparent;border:none;color:inherit;text-decoration:underline;cursor:pointer;font-size:15px;padding:10px}
+  .orderbar .ob-top{display:flex;align-items:center;gap:4px;min-width:0}
+  .orderbar .ob-actions{display:flex;gap:6px;align-items:center}
+  .orderbar .lbl-short{display:none}
+  @media(max-width:600px){
+    .orderbar{flex-wrap:wrap;border-radius:22px;padding:12px 14px;justify-content:center}
+    .orderbar .ob-top{width:100%;justify-content:space-between}
+    .orderbar .ob-actions{width:100%}
+    .orderbar .ob-actions .btn{flex:1 1 0;padding-left:8px;padding-right:8px}
+    .orderbar .lbl-long{display:none}
+    .orderbar .lbl-short{display:inline}
+    div.toast{bottom:176px}
+  }
 
   /* Gallery */
   .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
@@ -278,12 +290,14 @@
     </div>
 
     <div class="orderbar" id="orderbar" role="status">
-      <strong id="orderText">0 items in your order list</strong>
-      <span style="display:flex;gap:6px;align-items:center">
+      <div class="ob-top">
+        <strong id="orderText">0 items in your order list</strong>
         <button class="clear" id="clearOrder">Clear</button>
-        <a class="btn" href="tel:+12695461102">Call to order</a>
-        <a class="btn" id="emailOrder" href="mailto:naragontara1@gmail.com?subject=Moss%20%26%20Moon%20order">Email my order →</a>
-      </span>
+      </div>
+      <div class="ob-actions">
+        <a class="btn" href="tel:+12695461102"><span class="lbl-long">Call to order</span><span class="lbl-short">Call</span></a>
+        <a class="btn" id="emailOrder" href="mailto:naragontara1@gmail.com?subject=Moss%20%26%20Moon%20order"><span class="lbl-long">Email my order →</span><span class="lbl-short">Email order</span></a>
+      </div>
     </div>
   </section>
 
