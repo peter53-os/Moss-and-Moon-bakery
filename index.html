@@ -173,6 +173,15 @@
   dialog#lightbox .lb-cap{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
   dialog#lightbox button{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--forest);background:transparent;color:var(--ink);cursor:pointer;font-weight:700}
 
+  /* Order fallback (shown when the mail app doesn't open) */
+  dialog#orderFallback{border:none;border-radius:14px;padding:0;width:min(92vw,520px);background:var(--card);color:var(--ink)}
+  dialog#orderFallback::backdrop{background:rgba(10,12,10,.75)}
+  .of-body{padding:22px}
+  .of-body h3{margin:0 0 8px;font-size:24px}
+  .of-body p{margin:0 0 12px;font-size:18px}
+  .of-body textarea{width:100%;font:inherit;font-size:17px;line-height:1.45;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+  .of-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
   /* Contact / footer */
   .biz-card{display:block;width:min(520px,94vw);height:auto;margin:20px auto 0;border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(38,53,40,.18)}
   .contact-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -373,6 +382,19 @@
   <div class="lb-cap"><span id="lbCap"></span><button id="lbClose">Close</button></div>
 </dialog>
 
+<dialog id="orderFallback" aria-label="Your order, ready to copy">
+  <div class="of-body">
+    <h3>Your order</h3>
+    <p>If your mail app didn&rsquo;t open, copy the order below and email it to <a href="mailto:naragontara1@gmail.com">naragontara1@gmail.com</a> — or call <a href="tel:+12695461102">(269) 546-1102</a>.</p>
+    <textarea id="orderTextArea" readonly rows="9" aria-label="Your order text"></textarea>
+    <div class="of-actions">
+      <button class="btn solid" id="copyOrder" type="button">Copy my order</button>
+      <a class="btn" id="ofMailLink" href="mailto:naragontara1@gmail.com">Open mail app</a>
+      <button class="btn" id="ofClose" type="button">Close</button>
+    </div>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -413,6 +435,15 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
   }
 
+  function orderMessage(){
+    var names = Object.keys(order);
+    var body = names.map(function(k){ return '• ' + k + (order[k]>1 ? ' × '+order[k] : ''); }).join('\n');
+    return 'Hi! I would like to order:\n\n' + body + '\n\nName:\nPickup / pop-up:\nThank you!';
+  }
+  function buildMailto(){
+    return 'mailto:naragontara1@gmail.com?subject=' + encodeURIComponent('Moss & Moon order') + '&body=' + encodeURIComponent(orderMessage());
+  }
+
   function updateBar(){
     var names = Object.keys(order);
     var count = names.reduce(function(s,k){ return s+order[k]; },0);
@@ -420,9 +451,7 @@
     if(count===0){ bar.classList.remove('show'); return; }
     bar.classList.add('show');
     document.getElementById('orderText').textContent = count + (count===1 ? ' item' : ' items') + ' selected';
-    var body = names.map(function(k){ return '• ' + k + (order[k]>1 ? ' × '+order[k] : ''); }).join('\n');
-    var href = 'mailto:naragontara1@gmail.com?subject=' + encodeURIComponent('Moss & Moon order') + '&body=' + encodeURIComponent('Hi! I would like to order:\n\n' + body + '\n\nName:\nPickup / pop-up:\nThank you!');
-    document.getElementById('emailOrder').href = href;
+    document.getElementById('emailOrder').href = buildMailto();
   }
 
   document.addEventListener('click', function(e){
@@ -457,6 +486,45 @@
 
   document.getElementById('clearOrder').addEventListener('click', function(){
     order = {}; renderMenu(); updateBar(); showToast('Order list cleared');
+  });
+
+  // Email order: rebuild the mailto at tap time, right in the tap handler, so
+  // the link the tap follows carries the current order. Some phone browsers
+  // (in-app browsers especially) silently swallow a mailto link, so if the
+  // mail app doesn't take over within a moment, show the order as copyable
+  // text instead of leaving a dead tap.
+  var emailBtn = document.getElementById('emailOrder');
+  var ofDlg = document.getElementById('orderFallback');
+  emailBtn.addEventListener('click', function(){
+    if(!Object.keys(order).length) return;
+    var url = buildMailto();
+    emailBtn.href = url;
+    document.getElementById('ofMailLink').href = url;
+    document.getElementById('orderTextArea').value = orderMessage();
+    var left = false;
+    function markLeft(){ left = true; }
+    window.addEventListener('blur', markLeft);
+    document.addEventListener('visibilitychange', markLeft);
+    setTimeout(function(){
+      window.removeEventListener('blur', markLeft);
+      document.removeEventListener('visibilitychange', markLeft);
+      if(!left && !document.hidden && typeof ofDlg.showModal === 'function' && !ofDlg.open) ofDlg.showModal();
+    }, 1500);
+  });
+  document.getElementById('ofClose').addEventListener('click', function(){ ofDlg.close(); });
+  ofDlg.addEventListener('click', function(e){ if(e.target === this) this.close(); });
+  document.getElementById('copyOrder').addEventListener('click', function(){
+    var ta = document.getElementById('orderTextArea');
+    function done(){ showToast('Order copied — paste it into your email'); }
+    function fallbackCopy(){
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(err) { ok = false; }
+      if(ok) done(); else showToast('Order selected — tap Copy to grab it');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(done, fallbackCopy);
+    } else { fallbackCopy(); }
   });
   document.getElementById('lbClose').addEventListener('click', function(){
     document.getElementById('lightbox').close();
