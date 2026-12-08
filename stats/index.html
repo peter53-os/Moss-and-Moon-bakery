@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <title>Moss &amp; Moon — Visitor Stats</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --moss-deep: #16211a;
+        --moss: #1e2d23;
+        --moss-panel: #243529;
+        --moss-panel-2: #2a3d2f;
+        --cream: #f2e9d5;
+        --cream-soft: #e6dcc3;
+        --cream-dim: #b9b09a;
+        --line: rgba(242, 233, 213, 0.55);
+        --line-soft: rgba(242, 233, 213, 0.22);
+        --blossom: #eda9bf;
+        --blossom-deep: #d97f9d;
+        --bud: #9dc08a;
+        --gold: #d9c08a;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background:
+          radial-gradient(ellipse 90% 55% at 50% -8%, #2c4233 0%, transparent 60%),
+          var(--moss-deep);
+        color: var(--cream);
+        font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        font-size: 19px;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 22px 16px 40px;
+      }
+
+      /* ---- Framed board, echoing the menu card ---- */
+      .board {
+        position: relative;
+        border: 1.5px solid var(--line);
+        outline: 1px solid var(--line-soft);
+        outline-offset: 5px;
+        border-radius: 6px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.10));
+        padding: 34px 26px 30px;
+        overflow: hidden;
+      }
+      .corner { position: absolute; width: 118px; height: 118px; pointer-events: none; opacity: 0.95; }
+      .corner.tl { top: 6px; left: 6px; }
+      .corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+      .corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+      .corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+      header { text-align: center; position: relative; z-index: 1; }
+      .brand {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(30px, 6.5vw, 46px);
+        letter-spacing: 0.01em;
+        margin: 2px 0 0;
+        color: var(--cream);
+      }
+      .brand-sub {
+        letter-spacing: 0.42em;
+        text-indent: 0.42em;
+        font-size: clamp(11px, 2.6vw, 14px);
+        font-weight: 600;
+        color: var(--cream-soft);
+        margin-top: 6px;
+        text-transform: uppercase;
+      }
+      .moon-wrap { margin: 20px auto 2px; width: 92px; }
+      h1.script {
+        font-family: "Great Vibes", cursive;
+        font-weight: 400;
+        font-size: clamp(46px, 10vw, 68px);
+        line-height: 1.05;
+        margin: 4px 0 2px;
+        color: var(--cream);
+      }
+      .lede {
+        font-style: italic;
+        font-size: clamp(17px, 4vw, 20px);
+        color: var(--cream-soft);
+        max-width: 46ch;
+        margin: 6px auto 0;
+      }
+      .updated {
+        margin-top: 14px;
+        font-size: 16.5px;
+        color: var(--cream-dim);
+      }
+      .updated strong { color: var(--cream-soft); font-weight: 600; }
+      .live-dot {
+        display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+        background: var(--bud); margin-right: 7px; vertical-align: 2px;
+        box-shadow: 0 0 0 3px rgba(157,192,138,0.18);
+      }
+
+      .divider {
+        display: flex; align-items: center; gap: 12px;
+        margin: 26px auto 4px; max-width: 460px; color: var(--cream-soft);
+      }
+      .divider::before, .divider::after {
+        content: ""; flex: 1; height: 1px;
+        background: linear-gradient(90deg, transparent, var(--line), transparent);
+      }
+      .divider svg { flex: none; }
+
+      /* ---- Big totals ---- */
+      .totals {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+        margin-top: 24px; position: relative; z-index: 1;
+      }
+      .total-card {
+        border: 1px solid var(--line);
+        border-radius: 170px 170px 10px 10px;
+        background: linear-gradient(180deg, var(--moss-panel-2), var(--moss-panel));
+        padding: 30px 14px 22px;
+        text-align: center;
+      }
+      .total-card .arch-icon { margin-bottom: 2px; }
+      .total-num {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(52px, 13vw, 84px);
+        line-height: 1;
+        color: var(--cream);
+      }
+      .total-label {
+        margin-top: 8px;
+        letter-spacing: 0.3em; text-indent: 0.3em;
+        text-transform: uppercase;
+        font-size: 14px; font-weight: 600; color: var(--blossom);
+      }
+      .total-note { font-style: italic; color: var(--cream-dim); font-size: 16px; margin-top: 3px; }
+
+      .window-note {
+        text-align: center; font-style: italic; color: var(--cream-soft);
+        margin: 20px auto 0; font-size: 17.5px; max-width: 52ch; position: relative; z-index: 1;
+      }
+
+      /* ---- Sections ---- */
+      .grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+        margin-top: 18px; position: relative; z-index: 1;
+      }
+      .panel {
+        border: 1px solid var(--line-soft);
+        border-radius: 10px;
+        background: rgba(22, 33, 26, 0.55);
+        padding: 20px 20px 16px;
+      }
+      .panel.wide { grid-column: 1 / -1; }
+      .panel h2 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 600; font-size: 21px; margin: 0 0 2px;
+        letter-spacing: 0.06em; color: var(--cream);
+        display: flex; align-items: center; gap: 10px;
+      }
+      .panel h2 .pip { color: var(--blossom-deep); font-size: 13px; }
+      .panel .sub { font-style: italic; color: var(--cream-dim); font-size: 16px; margin: 0 0 12px; }
+
+      /* bar chart */
+      .chart {
+        display: flex; align-items: flex-end; gap: 10px;
+        height: 168px; padding-top: 20px;
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .bar-col { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+      .bar-val { font-family: "Playfair Display", serif; font-weight: 700; font-size: 19px; color: var(--cream); margin-bottom: 5px; }
+      .bar {
+        width: min(52px, 78%);
+        border-radius: 26px 26px 3px 3px;
+        background: linear-gradient(180deg, var(--blossom) 0%, var(--blossom-deep) 55%, #7d9b6e 130%);
+        border: 1px solid rgba(242,233,213,0.35);
+        min-height: 5px;
+      }
+      .bar-date { margin-top: 9px; font-size: 15.5px; color: var(--cream-soft); white-space: nowrap; }
+      .chart-empty, .list-empty { font-style: italic; color: var(--cream-dim); padding: 8px 0 4px; }
+
+      /* ranked lists */
+      ul.rank { list-style: none; margin: 0; padding: 0; }
+      ul.rank li { padding: 9px 0 10px; border-bottom: 1px dotted var(--line-soft); }
+      ul.rank li:last-child { border-bottom: none; }
+      .rank-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+      .rank-name { font-weight: 600; font-size: 18.5px; color: var(--cream); overflow-wrap: anywhere; }
+      .rank-name.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14.5px; font-weight: 500; }
+      .rank-nums { font-size: 16px; color: var(--cream-soft); white-space: nowrap; }
+      .rank-nums strong { font-family: "Playfair Display", serif; font-size: 19px; color: var(--cream); }
+      .meter { height: 5px; border-radius: 3px; background: rgba(242,233,213,0.12); margin-top: 7px; overflow: hidden; }
+      .meter > span { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--bud), var(--blossom)); }
+
+      /* ---- Footer ---- */
+      .back-link {
+        display: inline-flex; align-items: center; gap: 9px;
+        margin-top: 26px; padding: 11px 22px; min-height: 44px;
+        border: 1px solid var(--line); border-radius: 999px;
+        color: var(--cream); text-decoration: none;
+        font-family: "Playfair Display", serif; font-weight: 600; font-size: 17px; letter-spacing: 0.04em;
+        background: rgba(242,233,213,0.04);
+      }
+      .back-link:hover, .back-link:focus-visible { background: rgba(242,233,213,0.12); }
+      .foot-wrap { text-align: center; position: relative; z-index: 1; }
+      footer {
+        margin-top: 22px; text-align: center;
+        color: var(--cream-dim); font-size: 14.5px; font-style: italic;
+      }
+      footer .fine { font-size: 13px; margin-top: 4px; }
+
+      @media (max-width: 620px) {
+        .board { padding: 26px 16px 24px; }
+        .grid { grid-template-columns: 1fr; }
+        .corner { width: 84px; height: 84px; }
+        body { font-size: 18px; }
+        .total-label { letter-spacing: 0.16em; text-indent: 0.16em; }
+        .total-card { padding: 24px 8px 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="board">
+
+        <!-- corner blossom branches -->
+        <svg class="corner tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M6 114 C10 70, 22 34, 58 12" stroke="#f2e9d5" stroke-width="1.6"/>
+          <path d="M14 84 C30 78, 40 66, 44 52" stroke="#f2e9d5" stroke-width="1.2"/>
+          <path d="M24 58 C38 56, 48 48, 54 38" stroke="#f2e9d5" stroke-width="1.2"/>
+          <circle cx="60" cy="11" r="5.5" fill="#eda9bf"/><circle cx="47" cy="20" r="4" fill="#d97f9d"/>
+          <circle cx="45" cy="51" r="4.5" fill="#eda9bf"/><circle cx="56" cy="37" r="3.6" fill="#eda9bf"/>
+          <circle cx="30" cy="70" r="3.4" fill="#9dc08a"/><circle cx="18" cy="88" r="3" fill="#eda9bf"/>
+        </svg>
+        <svg class="corner tr" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M6 114 C10 70, 22 34, 58 12" stroke="#f2e9d5" stroke-width="1.6"/>
+          <path d="M14 84 C30 78, 40 66, 44 52" stroke="#f2e9d5" stroke-width="1.2"/>
+          <path d="M24 58 C38 56, 48 48, 54 38" stroke="#f2e9d5" stroke-width="1.2"/>
+          <circle cx="60" cy="11" r="5.5" fill="#eda9bf"/><circle cx="47" cy="20" r="4" fill="#d97f9d"/>
+          <circle cx="45" cy="51" r="4.5" fill="#eda9bf"/><circle cx="56" cy="37" r="3.6" fill="#eda9bf"/>
+          <circle cx="30" cy="70" r="3.4" fill="#9dc08a"/><circle cx="18" cy="88" r="3" fill="#eda9bf"/>
+        </svg>
+        <svg class="corner bl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M6 114 C10 70, 22 34, 58 12" stroke="#f2e9d5" stroke-width="1.6"/>
+          <path d="M14 84 C30 78, 40 66, 44 52" stroke="#f2e9d5" stroke-width="1.2"/>
+          <path d="M24 58 C38 56, 48 48, 54 38" stroke="#f2e9d5" stroke-width="1.2"/>
+          <circle cx="60" cy="11" r="5.5" fill="#eda9bf"/><circle cx="47" cy="20" r="4" fill="#d97f9d"/>
+          <circle cx="45" cy="51" r="4.5" fill="#eda9bf"/><circle cx="56" cy="37" r="3.6" fill="#eda9bf"/>
+          <circle cx="30" cy="70" r="3.4" fill="#9dc08a"/><circle cx="18" cy="88" r="3" fill="#eda9bf"/>
+        </svg>
+        <svg class="corner br" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M6 114 C10 70, 22 34, 58 12" stroke="#f2e9d5" stroke-width="1.6"/>
+          <path d="M14 84 C30 78, 40 66, 44 52" stroke="#f2e9d5" stroke-width="1.2"/>
+          <path d="M24 58 C38 56, 48 48, 54 38" stroke="#f2e9d5" stroke-width="1.2"/>
+          <circle cx="60" cy="11" r="5.5" fill="#eda9bf"/><circle cx="47" cy="20" r="4" fill="#d97f9d"/>
+          <circle cx="45" cy="51" r="4.5" fill="#eda9bf"/><circle cx="56" cy="37" r="3.6" fill="#eda9bf"/>
+          <circle cx="30" cy="70" r="3.4" fill="#9dc08a"/><circle cx="18" cy="88" r="3" fill="#eda9bf"/>
+        </svg>
+
+        <header>
+          <p class="brand">Moss &amp; Moon</p>
+          <p class="brand-sub">Moss and Moon Bakery</p>
+
+          <div class="moon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 100 70" width="92" height="64" fill="none">
+              <path fill-rule="evenodd" fill="#f2e9d5" d="M21 35 a27 27 0 1 1 54 0 a27 27 0 1 1 -54 0 Z M38.5 35 a20.5 20.5 0 1 1 41 0 a20.5 20.5 0 1 1 -41 0 Z"/>
+              <path d="M18 12 l1.9 4.9 4.9 1.9 -4.9 1.9 -1.9 4.9 -1.9 -4.9 -4.9 -1.9 4.9 -1.9 Z" fill="#f2e9d5"/>
+              <path d="M84 40 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4 Z" fill="#eda9bf"/>
+            </svg>
+          </div>
+
+          <h1 class="script">Visitor Stats</h1>
+          <p class="lede">A little peek at who's been wandering by the bakery window — visits to the Moss &amp; Moon site, gathered by Cloudflare.</p>
+          <p class="updated"><span class="live-dot" aria-hidden="true"></span>Last updated <strong id="updatedAt">—</strong></p>
+
+          <div class="divider" aria-hidden="true">
+            <svg viewBox="0 0 120 18" width="120" height="18" fill="none">
+              <path d="M4 12 C22 4, 38 14, 52 8" stroke="#e6dcc3" stroke-width="1.2"/>
+              <circle cx="14" cy="9" r="2.6" fill="#eda9bf"/><circle cx="30" cy="10" r="2.2" fill="#d97f9d"/><circle cx="44" cy="9" r="2.4" fill="#9dc08a"/>
+              <path d="M116 12 C98 4, 82 14, 68 8" stroke="#e6dcc3" stroke-width="1.2"/>
+              <circle cx="106" cy="9" r="2.6" fill="#eda9bf"/><circle cx="90" cy="10" r="2.2" fill="#d97f9d"/><circle cx="76" cy="9" r="2.4" fill="#9dc08a"/>
+              <path d="M63 3.5 A5.5 5.5 0 1 0 63 14.5 A4.3 4.3 0 1 1 63 3.5 Z" fill="#f2e9d5"/>
+            </svg>
+          </div>
+        </header>
+
+        <section class="totals" aria-label="Totals">
+          <div class="total-card">
+            <div class="arch-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#eda9bf" stroke-width="1.5"><path d="M12 21 C12 13, 12 9, 12 4"/><path d="M12 10 C8 10, 5.5 7.5, 5 3.5 C9 3.8, 11.5 6, 12 10 Z"/><path d="M12 13 C16 13, 18.5 10.5, 19 6.5 C15 6.8, 12.5 9, 12 13 Z"/></svg>
+            </div>
+            <div class="total-num" id="totalVisits">–</div>
+            <div class="total-label">Visits</div>
+            <div class="total-note">trips to the site</div>
+          </div>
+          <div class="total-card">
+            <div class="arch-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#eda9bf" stroke-width="1.5"><path d="M20.5 13.5 A8.5 8.5 0 1 1 10.5 3.5 A7 7 0 1 0 20.5 13.5 Z"/></svg>
+            </div>
+            <div class="total-num" id="totalPageViews">–</div>
+            <div class="total-label">Page Views</div>
+            <div class="total-note">pages looked at</div>
+          </div>
+        </section>
+
+        <p class="window-note">These numbers cover the <strong>last 7 days</strong> and refresh on their own, about once an hour — no need to do a thing.</p>
+
+        <div class="grid">
+          <section class="panel wide" aria-labelledby="h-days">
+            <h2 id="h-days"><span class="pip" aria-hidden="true">✿</span> Visits by Day</h2>
+            <p class="sub">Each blossom bar is one day in the last week.</p>
+            <div class="chart" id="dayChart" role="img" aria-label="Bar chart of visits per day"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="h-pages">
+            <h2 id="h-pages"><span class="pip" aria-hidden="true">✿</span> Top Pages</h2>
+            <p class="sub">Where visitors lingered longest.</p>
+            <ul class="rank" id="pathList"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="h-from">
+            <h2 id="h-from"><span class="pip" aria-hidden="true">✿</span> Where They Came From</h2>
+            <p class="sub">The path that led them to the door.</p>
+            <ul class="rank" id="refererList"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="h-devices">
+            <h2 id="h-devices"><span class="pip" aria-hidden="true">✿</span> Devices</h2>
+            <p class="sub">Phones, tablets &amp; computers.</p>
+            <ul class="rank" id="deviceList"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="h-countries">
+            <h2 id="h-countries"><span class="pip" aria-hidden="true">✿</span> Countries</h2>
+            <p class="sub">Where in the world they visited from.</p>
+            <ul class="rank" id="countryList"></ul>
+          </section>
+        </div>
+
+        <div class="foot-wrap">
+          <a class="back-link" href="../option-two/">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13.5 A8.5 8.5 0 1 1 10.5 3.5 A7 7 0 1 0 20.5 13.5 Z"/></svg>
+            Visit the Moss &amp; Moon site
+          </a>
+          <footer>
+            <p>Counted with Cloudflare Web Analytics — cookieless, no visitors are tracked personally.</p>
+            <p class="fine">Mock site / design sample. Not the official Moss &amp; Moon Bakery website. This page is unlisted — shared by link only.</p>
+          </footer>
+        </div>
+
+      </div>
+    </div>
+
+    <script>
+      // Starting numbers, baked in so the page never sits empty.
+      // When stats.json sits next to this page (kept fresh by an automatic
+      // hourly job), its numbers replace these on load.
+      var FALLBACK = {
+        "updated": "2026-12-08T01:49:00Z",
+        "totals": { "visits": 2, "pageViews": 2 },
+        "byDate": [ { "date": "2026-12-08", "visits": 2, "pageViews": 2 } ],
+        "byPath": [ { "path": "/Moss-and-Moon-bakery/option-two/", "visits": 2, "pageViews": 2 } ],
+        "byReferer": [ { "referer": "", "visits": 2, "pageViews": 2 } ],
+        "byDevice": [
+          { "device": "desktop", "visits": 1, "pageViews": 1 },
+          { "device": "mobile", "visits": 1, "pageViews": 1 }
+        ],
+        "byCountry": [ { "country": "US", "visits": 2, "pageViews": 2 } ]
+      };
+
+      function fmtNum(n) {
+        n = Number(n) || 0;
+        return n.toLocaleString("en-US");
+      }
+
+      function fmtUpdated(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "recently";
+        return d.toLocaleString("en-US", {
+          month: "short", day: "numeric", year: "numeric",
+          hour: "numeric", minute: "2-digit"
+        });
+      }
+
+      function shortDate(isoDate) {
+        var parts = String(isoDate).split("-");
+        var d = new Date(Date.UTC(+parts[0], (+parts[1] || 1) - 1, +parts[2] || 1));
+        if (isNaN(d.getTime())) return isoDate;
+        return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+      }
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderChart(rows) {
+        var el = document.getElementById("dayChart");
+        rows = (rows || []).slice().sort(function (a, b) { return String(a.date) < String(b.date) ? -1 : 1; });
+        if (!rows.length) {
+          el.innerHTML = '<p class="chart-empty">No visits recorded yet this week.</p>';
+          el.removeAttribute("role");
+          return;
+        }
+        var max = 0;
+        rows.forEach(function (r) { if ((+r.visits || 0) > max) max = +r.visits || 0; });
+        if (max < 1) max = 1;
+        var html = "";
+        rows.forEach(function (r) {
+          var v = +r.visits || 0;
+          var h = Math.max(4, Math.round((v / max) * 100));
+          html += '<div class="bar-col">'
+            + '<div class="bar-val">' + fmtNum(v) + '</div>'
+            + '<div class="bar" style="height:' + h + '%"></div>'
+            + '<div class="bar-date">' + esc(shortDate(r.date)) + '</div>'
+            + '</div>';
+        });
+        el.innerHTML = html;
+        el.setAttribute("aria-label", "Visits per day: " + rows.map(function (r) {
+          return shortDate(r.date) + ", " + (+r.visits || 0) + " visits";
+        }).join("; "));
+      }
+
+      var COUNTRY_NAMES = {
+        US: "United States", CA: "Canada", MX: "Mexico", GB: "United Kingdom",
+        IE: "Ireland", FR: "France", DE: "Germany", ES: "Spain", IT: "Italy",
+        NL: "Netherlands", AU: "Australia", NZ: "New Zealand", JP: "Japan",
+        IN: "India", BR: "Brazil", ZA: "South Africa"
+      };
+
+      function prettyReferer(ref) {
+        if (!ref) return "Direct / typed or app link";
+        var s = String(ref).replace(/^https?:\/\//, "").replace(/\/$/, "");
+        return s || "Direct / typed or app link";
+      }
+
+      function prettyDevice(d) {
+        var s = String(d || "unknown");
+        return s.charAt(0).toUpperCase() + s.slice(1);
+      }
+
+      function prettyCountry(c) {
+        var code = String(c || "").toUpperCase();
+        return COUNTRY_NAMES[code] ? COUNTRY_NAMES[code] + " (" + code + ")" : (code || "Unknown");
+      }
+
+      function prettyPath(p) {
+        var s = String(p || "/");
+        if (s.indexOf("/option-two") !== -1) return "Option Two — menu & home";
+        return s;
+      }
+
+      function renderRank(listId, rows, nameFn, mono) {
+        var el = document.getElementById(listId);
+        rows = (rows || []).slice().sort(function (a, b) { return (+b.visits || 0) - (+a.visits || 0); });
+        if (!rows.length) {
+          el.innerHTML = '<li class="list-empty">Nothing here yet.</li>';
+          return;
+        }
+        var max = 0;
+        rows.forEach(function (r) { if ((+r.visits || 0) > max) max = +r.visits || 0; });
+        if (max < 1) max = 1;
+        el.innerHTML = rows.map(function (r) {
+          var v = +r.visits || 0, pv = +r.pageViews || 0;
+          var pct = Math.max(3, Math.round((v / max) * 100));
+          return '<li>'
+            + '<div class="rank-top">'
+            + '<span class="rank-name' + (mono ? " mono" : "") + '">' + esc(nameFn(r)) + '</span>'
+            + '<span class="rank-nums"><strong>' + fmtNum(v) + '</strong> visits · ' + fmtNum(pv) + ' views</span>'
+            + '</div>'
+            + '<div class="meter"><span style="width:' + pct + '%"></span></div>'
+            + '</li>';
+        }).join("");
+      }
+
+      function render(data) {
+        if (!data || !data.totals) data = FALLBACK;
+        document.getElementById("totalVisits").textContent = fmtNum(data.totals.visits);
+        document.getElementById("totalPageViews").textContent = fmtNum(data.totals.pageViews);
+        document.getElementById("updatedAt").textContent = fmtUpdated(data.updated);
+        renderChart(data.byDate);
+        renderRank("pathList", data.byPath, function (r) { return prettyPath(r.path); }, false);
+        renderRank("refererList", data.byReferer, function (r) { return prettyReferer(r.referer); }, false);
+        renderRank("deviceList", data.byDevice, function (r) { return prettyDevice(r.device); }, false);
+        renderRank("countryList", data.byCountry, function (r) { return prettyCountry(r.country); }, false);
+      }
+
+      render(FALLBACK);
+
+      if (window.fetch) {
+        fetch("stats.json", { cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("stats.json not available");
+            return res.json();
+          })
+          .then(function (data) { render(data); })
+          .catch(function () { /* starting numbers already on the page */ });
+      }
+    </script>
+  </body>
+</html>
