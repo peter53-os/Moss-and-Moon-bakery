@@ -11,22 +11,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
     <style>
+      /* Winter theme to match Option Two as restored Dec 8, 2026: cranberry #8e2f3a on original dark green. Prepared, not yet published. */
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
 
       :root {
-        --moss-deep: #16211a;
-        --moss: #1e2d23;
-        --moss-panel: #243529;
-        --moss-panel-2: #2a3d2f;
-        --cream: #f2e9d5;
-        --cream-soft: #e6dcc3;
+        --moss-deep: #1e2620;
+        --moss: #232b25;
+        --moss-panel: #232b25;
+        --moss-panel-2: #2b352c;
+        --cream: #fdf9f5;
+        --cream-soft: #e7dfd4;
         --cream-dim: #b9b09a;
         --line: rgba(242, 233, 213, 0.55);
         --line-soft: rgba(242, 233, 213, 0.22);
-        --blossom: #eda9bf;
-        --blossom-deep: #d97f9d;
-        --bud: #9dc08a;
+        --blossom: #d98a94;
+        --blossom-deep: #8e2f3a;
+        --bud: #c4b5a3;
         --gold: #d9c08a;
       }
 
@@ -34,7 +35,7 @@
       html, body { margin: 0; padding: 0; }
       body {
         background:
-          radial-gradient(ellipse 90% 55% at 50% -8%, #2c4233 0%, transparent 60%),
+          radial-gradient(ellipse 90% 55% at 50% -8%, #3d5c3e 0%, transparent 60%),
           var(--moss-deep);
         color: var(--cream);
         font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -109,7 +110,7 @@
       .live-dot {
         display: inline-block; width: 8px; height: 8px; border-radius: 50%;
         background: var(--bud); margin-right: 7px; vertical-align: 2px;
-        box-shadow: 0 0 0 3px rgba(157,192,138,0.18);
+        box-shadow: 0 0 0 3px rgba(196,181,163,0.18);
       }
 
       .divider {
@@ -187,7 +188,7 @@
       .bar {
         width: min(52px, 78%);
         border-radius: 26px 26px 3px 3px;
-        background: linear-gradient(180deg, var(--blossom) 0%, var(--blossom-deep) 55%, #7d9b6e 130%);
+        background: linear-gradient(180deg, var(--blossom) 0%, var(--blossom-deep) 55%, #3d5c3e 130%);
         border: 1px solid rgba(242,233,213,0.35);
         min-height: 5px;
       }
@@ -237,38 +238,38 @@
     <div class="page">
       <div class="board">
 
-        <!-- corner blossom branches -->
+        <!-- corner cranberry branches -->
         <svg class="corner tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
           <path d="M6 114 C10 70, 22 34, 58 12" stroke="#f2e9d5" stroke-width="1.6"/>
           <path d="M14 84 C30 78, 40 66, 44 52" stroke="#f2e9d5" stroke-width="1.2"/>
           <path d="M24 58 C38 56, 48 48, 54 38" stroke="#f2e9d5" stroke-width="1.2"/>
-          <circle cx="60" cy="11" r="5.5" fill="#eda9bf"/><circle cx="47" cy="20" r="4" fill="#d97f9d"/>
-          <circle cx="45" cy="51" r="4.5" fill="#eda9bf"/><circle cx="56" cy="37" r="3.6" fill="#eda9bf"/>
-          <circle cx="30" cy="70" r="3.4" fill="#9dc08a"/><circle cx="18" cy="88" r="3" fill="#eda9bf"/>
+          <circle cx="60" cy="11" r="5.5" fill="#b94a57"/><circle cx="47" cy="20" r="4" fill="#8e2f3a"/>
+          <circle cx="45" cy="51" r="4.5" fill="#b94a57"/><circle cx="56" cy="37" r="3.6" fill="#b94a57"/>
+          <circle cx="30" cy="70" r="3.4" fill="#5c7a5e"/><circle cx="18" cy="88" r="3" fill="#b94a57"/>
         </svg>
         <svg class="corner tr" viewBox="0 0 120 120" fill="none" aria-hidden="true">
           <path d="M6 114 C10 70, 22 34, 58 12" stroke="#f2e9d5" stroke-width="1.6"/>
           <path d="M14 84 C30 78, 40 66, 44 52" stroke="#f2e9d5" stroke-width="1.2"/>
           <path d="M24 58 C38 56, 48 48, 54 38" stroke="#f2e9d5" stroke-width="1.2"/>
-          <circle cx="60" cy="11" r="5.5" fill="#eda9bf"/><circle cx="47" cy="20" r="4" fill="#d97f9d"/>
-          <circle cx="45" cy="51" r="4.5" fill="#eda9bf"/><circle cx="56" cy="37" r="3.6" fill="#eda9bf"/>
-          <circle cx="30" cy="70" r="3.4" fill="#9dc08a"/><circle cx="18" cy="88" r="3" fill="#eda9bf"/>
+          <circle cx="60" cy="11" r="5.5" fill="#b94a57"/><circle cx="47" cy="20" r="4" fill="#8e2f3a"/>
+          <circle cx="45" cy="51" r="4.5" fill="#b94a57"/><circle cx="56" cy="37" r="3.6" fill="#b94a57"/>
+          <circle cx="30" cy="70" r="3.4" fill="#5c7a5e"/><circle cx="18" cy="88" r="3" fill="#b94a57"/>
         </svg>
         <svg class="corner bl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
           <path d="M6 114 C10 70, 22 34, 58 12" stroke="#f2e9d5" stroke-width="1.6"/>
           <path d="M14 84 C30 78, 40 66, 44 52" stroke="#f2e9d5" stroke-width="1.2"/>
           <path d="M24 58 C38 56, 48 48, 54 38" stroke="#f2e9d5" stroke-width="1.2"/>
-          <circle cx="60" cy="11" r="5.5" fill="#eda9bf"/><circle cx="47" cy="20" r="4" fill="#d97f9d"/>
-          <circle cx="45" cy="51" r="4.5" fill="#eda9bf"/><circle cx="56" cy="37" r="3.6" fill="#eda9bf"/>
-          <circle cx="30" cy="70" r="3.4" fill="#9dc08a"/><circle cx="18" cy="88" r="3" fill="#eda9bf"/>
+          <circle cx="60" cy="11" r="5.5" fill="#b94a57"/><circle cx="47" cy="20" r="4" fill="#8e2f3a"/>
+          <circle cx="45" cy="51" r="4.5" fill="#b94a57"/><circle cx="56" cy="37" r="3.6" fill="#b94a57"/>
+          <circle cx="30" cy="70" r="3.4" fill="#5c7a5e"/><circle cx="18" cy="88" r="3" fill="#b94a57"/>
         </svg>
         <svg class="corner br" viewBox="0 0 120 120" fill="none" aria-hidden="true">
           <path d="M6 114 C10 70, 22 34, 58 12" stroke="#f2e9d5" stroke-width="1.6"/>
           <path d="M14 84 C30 78, 40 66, 44 52" stroke="#f2e9d5" stroke-width="1.2"/>
           <path d="M24 58 C38 56, 48 48, 54 38" stroke="#f2e9d5" stroke-width="1.2"/>
-          <circle cx="60" cy="11" r="5.5" fill="#eda9bf"/><circle cx="47" cy="20" r="4" fill="#d97f9d"/>
-          <circle cx="45" cy="51" r="4.5" fill="#eda9bf"/><circle cx="56" cy="37" r="3.6" fill="#eda9bf"/>
-          <circle cx="30" cy="70" r="3.4" fill="#9dc08a"/><circle cx="18" cy="88" r="3" fill="#eda9bf"/>
+          <circle cx="60" cy="11" r="5.5" fill="#b94a57"/><circle cx="47" cy="20" r="4" fill="#8e2f3a"/>
+          <circle cx="45" cy="51" r="4.5" fill="#b94a57"/><circle cx="56" cy="37" r="3.6" fill="#b94a57"/>
+          <circle cx="30" cy="70" r="3.4" fill="#5c7a5e"/><circle cx="18" cy="88" r="3" fill="#b94a57"/>
         </svg>
 
         <header>
@@ -279,7 +280,7 @@
             <svg viewBox="0 0 100 70" width="92" height="64" fill="none">
               <path fill-rule="evenodd" fill="#f2e9d5" d="M21 35 a27 27 0 1 1 54 0 a27 27 0 1 1 -54 0 Z M38.5 35 a20.5 20.5 0 1 1 41 0 a20.5 20.5 0 1 1 -41 0 Z"/>
               <path d="M18 12 l1.9 4.9 4.9 1.9 -4.9 1.9 -1.9 4.9 -1.9 -4.9 -4.9 -1.9 4.9 -1.9 Z" fill="#f2e9d5"/>
-              <path d="M84 40 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4 Z" fill="#eda9bf"/>
+              <path d="M84 40 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4 Z" fill="#b94a57"/>
             </svg>
           </div>
 
@@ -290,9 +291,9 @@
           <div class="divider" aria-hidden="true">
             <svg viewBox="0 0 120 18" width="120" height="18" fill="none">
               <path d="M4 12 C22 4, 38 14, 52 8" stroke="#e6dcc3" stroke-width="1.2"/>
-              <circle cx="14" cy="9" r="2.6" fill="#eda9bf"/><circle cx="30" cy="10" r="2.2" fill="#d97f9d"/><circle cx="44" cy="9" r="2.4" fill="#9dc08a"/>
+              <circle cx="14" cy="9" r="2.6" fill="#b94a57"/><circle cx="30" cy="10" r="2.2" fill="#8e2f3a"/><circle cx="44" cy="9" r="2.4" fill="#5c7a5e"/>
               <path d="M116 12 C98 4, 82 14, 68 8" stroke="#e6dcc3" stroke-width="1.2"/>
-              <circle cx="106" cy="9" r="2.6" fill="#eda9bf"/><circle cx="90" cy="10" r="2.2" fill="#d97f9d"/><circle cx="76" cy="9" r="2.4" fill="#9dc08a"/>
+              <circle cx="106" cy="9" r="2.6" fill="#b94a57"/><circle cx="90" cy="10" r="2.2" fill="#8e2f3a"/><circle cx="76" cy="9" r="2.4" fill="#5c7a5e"/>
               <path d="M63 3.5 A5.5 5.5 0 1 0 63 14.5 A4.3 4.3 0 1 1 63 3.5 Z" fill="#f2e9d5"/>
             </svg>
           </div>
@@ -301,7 +302,7 @@
         <section class="totals" aria-label="Totals">
           <div class="total-card">
             <div class="arch-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#eda9bf" stroke-width="1.5"><path d="M12 21 C12 13, 12 9, 12 4"/><path d="M12 10 C8 10, 5.5 7.5, 5 3.5 C9 3.8, 11.5 6, 12 10 Z"/><path d="M12 13 C16 13, 18.5 10.5, 19 6.5 C15 6.8, 12.5 9, 12 13 Z"/></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#b94a57" stroke-width="1.5"><path d="M12 21 C12 13, 12 9, 12 4"/><path d="M12 10 C8 10, 5.5 7.5, 5 3.5 C9 3.8, 11.5 6, 12 10 Z"/><path d="M12 13 C16 13, 18.5 10.5, 19 6.5 C15 6.8, 12.5 9, 12 13 Z"/></svg>
             </div>
             <div class="total-num" id="totalVisits">–</div>
             <div class="total-label">Visits</div>
@@ -309,7 +310,7 @@
           </div>
           <div class="total-card">
             <div class="arch-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#eda9bf" stroke-width="1.5"><path d="M20.5 13.5 A8.5 8.5 0 1 1 10.5 3.5 A7 7 0 1 0 20.5 13.5 Z"/></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#b94a57" stroke-width="1.5"><path d="M20.5 13.5 A8.5 8.5 0 1 1 10.5 3.5 A7 7 0 1 0 20.5 13.5 Z"/></svg>
             </div>
             <div class="total-num" id="totalPageViews">–</div>
             <div class="total-label">Page Views</div>
@@ -322,7 +323,7 @@
         <div class="grid">
           <section class="panel wide" aria-labelledby="h-days">
             <h2 id="h-days"><span class="pip" aria-hidden="true">✿</span> Visits by Day</h2>
-            <p class="sub">Each blossom bar is one day in the last week.</p>
+            <p class="sub">Each cranberry-red bar is one day in the last week.</p>
             <div class="chart" id="dayChart" role="img" aria-label="Bar chart of visits per day"></div>
           </section>
 
